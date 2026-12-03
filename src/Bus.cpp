@@ -6,6 +6,9 @@ Bus::Bus() {
     for (auto &i : memory) {
         i = 0x00;
     }
+
+    //connect the cpu to the bus
+    cpu.ConnectBus(this);
 }
 
 Bus::~Bus() {

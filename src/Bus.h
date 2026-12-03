@@ -1,3 +1,4 @@
+#pragma once
 #include "CPU6502.h"
 #include <array>
 #include <cstdint>

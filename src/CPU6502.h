@@ -17,5 +17,5 @@ private:
 
 private:
     void Write(uint16_t add, uint8_t data);
-    uint8_t Read(uint16_t add, bool readOnly = false);
+    uint8_t Read(uint16_t add);
 };
