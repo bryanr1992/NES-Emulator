@@ -30,10 +30,25 @@ public://bit 0 to bit 7
         bus = n;
     }
 
+    // Following functions are meant to emulate the addressing mode Acc mode is default
+    // https://www.masswerk.at/6502/6502_instruction_set.html
+    uint8_t IMP();  uint8_t IMM();
+    uint8_t ZP0();  uint8_t ZPX();
+    uint8_t ZPY();  uint8_t REL();
+    uint8_t ABS();  uint8_t ABX();
+    uint8_t ABY();  uint8_t IND();
+    uint8_t IZX();  uint8_t IZY();
+
+    //TODO: 56 OPCODES
+
 private:
     Bus *bus = nullptr;
 
 private:
     void Write(uint16_t add, uint8_t data);
     uint8_t Read(uint16_t add);
+
+    //TODO: add a Setter and Getter for the FLAGS
+    //This would be used to set the bits in the status
+    //register depending on which flag we are interested on
 };
