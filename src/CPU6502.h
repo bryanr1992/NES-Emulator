@@ -1,5 +1,7 @@
 #pragma once
 #include<cstdint>
+#include<string>
+#include <vector>
 
 class Bus;//forward declare the bus
 
@@ -95,4 +97,13 @@ private:
     //TODO: add a Setter and Getter for the FLAGS
     //This would be used to set the bits in the status
     //register depending on which flag we are interested on
+
+    struct INSTRUCTION {
+        std::string name; //mnemonic
+        uint8_t(CPU6502::*addrmode)(void) = nullptr;
+        uint8_t(CPU6502::*operation)(void) = nullptr;
+        uint8_t cycles = 0;
+    };
+
+    std::vector<INSTRUCTION> lookup;
 };
