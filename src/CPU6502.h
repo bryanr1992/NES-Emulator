@@ -57,6 +57,34 @@ public://bit 0 to bit 7
     uint8_t STX(); uint8_t STY(); uint8_t TAX(); uint8_t TAY(); 
     uint8_t TSX(); uint8_t TXA(); uint8_t TXS(); uint8_t TYA();
 
+    uint8_t XXX(); //illegal OPCODES
+
+    //SIGNALS
+    void clock();
+
+    /*
+     * All 3 of the following signals can occur at any given time.
+     * They must behave asynchronously.
+     * They interrupt the processor from doing what it is currently doing.
+     * However, the processor will finish the instruction that is currently
+     * executing.
+     *
+     * Depending on the type of interrupt, various things in the procesor change.
+     * */
+    void reset();
+    void irq(); // Interrupt request sigal. CAN BE IGNORED DEPENDING ON FLAGS
+    void nmi(); // non maskable interrupt request signal. CAN NEVER BE IGNORED
+    
+    // NECESSARY FOR OUR FETCH, DECODE, EXECUTE CYCLE
+
+    uint8_t fetch();
+    uint8_t fetched = 0x00;
+
+    uint16_t addr_abs = 0x0000;
+    uint16_t relative_addr = 0x0000;
+    uint8_t opcode = 0x00;
+    uint8_t cycles = 0;
+
 private:
     Bus *bus = nullptr;
 
