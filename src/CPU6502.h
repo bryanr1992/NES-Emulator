@@ -94,9 +94,8 @@ private:
     void Write(uint16_t add, uint8_t data);
     uint8_t Read(uint16_t add);
 
-    //TODO: add a Setter and Getter for the FLAGS
-    //This would be used to set the bits in the status
-    //register depending on which flag we are interested on
+    void SetFlag (FLAGS f, bool v);
+    uint8_t GetFlag(FLAGS f);
 
     struct INSTRUCTION {
         std::string name; //mnemonic
